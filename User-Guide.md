@@ -1,7 +1,7 @@
 # Overview
 The Banman is a Discord bot, designed to help managed bans for Chivalry: Medieval Warfare.
 
-It periodically reads the current bans from the configured Chivalry server and updates its database.
+It periodically reads the current bans from the configured Chivalry server and updates its database. The bot also converts "strange" symbols and alphabets to latin ones. This is called transliteration.
 
 ## Commands
 
@@ -99,5 +99,23 @@ The bot will also detect applied offline bans and will automatically remove them
 
 The "broken NetID bans" are the ones that are made through the Chivalry menu instead of using the console commands. They are "broken" because:
 * One cannot specify a duration: they are only permanent
+* They loose the ban message
+* They can only be removed by editing the config file (see offline bans).
+
+So it's not good to use them, but sometimes they are the only option. E.g. if the player name contains only strange symbols and characters, which the admin cannot type in the console.
+
+The bot detects such band and converts them to 7-day offline ones. These still need to be applied like the rest of the offline bans.
 
 ## Watch-list channels
+
+The bot also monitors the channels **#watch-list-💬** and **#report-evidence-🔎** for mentions of profile URLs. 
+
+One can search for previous mentions using:
+
+```
+!bm wanted 76561198001320989
+```
+
+This will produce links to all the recorded mentions of the specified player, along with who mentioned them, when and on which channel.
+
+Note, that only full URLs like `https://steamcommunity.com/profiles/76561198084041050` or `https://steamcommunity.com/id/robin-the-not-quite-so-brave` are recognized when mentioned in the channel, but you can use all the supported `id-or-url` options when searching.
