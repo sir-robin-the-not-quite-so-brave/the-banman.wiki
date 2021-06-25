@@ -1,0 +1,103 @@
+# Overview
+The Banman is a Discord bot, designed to help managed bans for Chivalry: Medieval Warfare.
+
+It periodically reads the current bans from the configured Chivalry server and updates its database.
+
+## Commands
+
+The bot is configured to respond either to messages on the `#bancave` channel, beginning with `!bm`, or to direct messages by admins. When doing the latter one doesn't have to use the `!bm` prefix.
+
+There is a `help` command which currently shows this:
+
+```
+Chivalry Ban Manager
+
+Usage: !bm [COMMAND]
+Commands:
+  ping        Ping the bot
+  profile     Show the canonical Steam profile URL
+  log         Show ban log
+  search      Search the bans database
+  wanted      List player mentions in the watch-list channels
+  add-ban     Add an offline ban
+  remove-ban  Remove an offline ban
+  list-bans   Show the offline bans
+  help        Displays help information about the specified command
+```
+
+It can also give help for specific command. E.g `!bm help help`:
+
+```
+Displays help information about the specified command
+
+Usage: !bm help [COMMAND...]
+
+When no COMMAND is given, the usage help for the bot is displayed.
+If a COMMAND is specified, the help for that command is shown.
+
+      [COMMAND...]   The COMMAND to display the usage help message for.
+```
+
+## Player profile
+
+The bot can identify players by several means:
+ - steamID (e.g. `STEAM_0:0:61887661`)
+ - steamID3 (e.g. `[U:1:123775322]`)
+ - steamID64 (e.g. `76561198084041050`)
+ - full profile URL (e.g. `https://steamcommunity.com/profiles/76561198084041050/`)
+ - custom URL (e.g. `robin-the-not-quite-so-brave`)
+ - full custom URL (e.g. `https://steamcommunity.com/id/robin-the-not-quite-so-brave`)
+
+You can use the command `!bm profile url-or-id` to retrieve a link to the player's steam profile (+ some more info).
+
+Note, that players can change their custom URLs and some use that to try to hide themselves. That's why the bot internally uses the steamID64.
+
+## Ban history
+
+There are several commands for searching the ban history:
+ - By player ID using the command `!bm log url-or-id`. E.g. `!bm log 76561198084041050`.
+ - By date using the command `!bm log yyyy-mm-dd`. E.g. `!bm log 2021-04-01` for bans made on 1st of April, 2021. It also supports typing `today` or `yesterday` instead of date.
+ - By free text using `!bm search <query>`. E.g. `!bm search haich`. Type `!bm help search` to see some examples, or `!bm search -t` to get a link to a tutorial for more advanced queries.
+
+Note, that I started gathering ban info on 2018-03-28, so older bans might not be there.
+
+## Offline bans
+
+Normally, to ban a player in chivalry, both the admin and the player must be in the game. However there are many situations where this hard to happen or impractical. For example we can receive report with proof about player misbehaving. Or they may have left the game when they saw the admin logging in. What's worse, they may change their name so it's harder to recognize them.
+
+In these cases we can add the so-called offline bans. For example, let's say that we want to ban player with ID 66561198084041050 (I'm using a fake ID here) for misbehaving. We can do that with
+
+```
+!bm add-ban 66561198084041050 P7D misbehaving! make next ban permanent`
+```
+
+This will add a future ban for 7 days for the specified player. The ban reason will be "misbehaving! make next ban permanent - admin", where *admin* is the discord name of the admin who adds this ban.
+
+We can see the current list of offline bans with:
+
+```
+!bm list-bans
+```
+
+And if we decide to remove the offline ban we can do so with `!bm remove-ban 66561198084041050`.
+
+### But wait! Are they really banned?
+
+Well, no, not really. To apply the offline bans, one has to stop the chivalry server, edit the appropriate configuration file, save it, and start the server. The bot won't do any of these things.
+
+But it can still help! If you use the command
+
+```
+!bm list-bans -f ini
+```
+
+the bot will show the information about the offline bans in a way that can be copied and pasted to the configuration file. And if the offline ban replaces an existing ban it will show how to find the latter.
+
+The bot will also detect applied offline bans and will automatically remove them from the list.
+
+## Handling broken NetID bans
+
+The "broken NetID bans" are the ones that are made through the Chivalry menu instead of using the console commands. They are "broken" because:
+* One cannot specify a duration: they are only permanent
+
+## Watch-list channels
