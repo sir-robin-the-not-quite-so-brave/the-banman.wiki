@@ -63,7 +63,7 @@ Note, that I started gathering ban info on 2018-03-28, so older bans might not b
 
 ## Offline bans
 
-Normally, to ban a player in chivalry, both the admin and the player must be in the game. However there are many situations where this hard to happen or impractical. For example we can receive report with proof about player misbehaving. Or they may have left the game when they saw the admin logging in. What's worse, they may change their name so it's harder to recognize them.
+Normally, to ban a player in chivalry, both the admin and the player must be in the game. However there are many situations where this hard to happen or just impractical. For example we can receive report with proof about player misbehaving. Or they may have left the game when they saw the admin logging in. What's worse, they may change their name so it's harder to recognize them.
 
 In these cases we can add the so-called offline bans. For example, let's say that we want to ban player with ID 66561198084041050 (I'm using a fake ID here) for misbehaving. We can do that with
 
