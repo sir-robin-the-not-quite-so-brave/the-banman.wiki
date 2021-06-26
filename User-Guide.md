@@ -101,7 +101,7 @@ The bot will also detect applied offline bans and will automatically remove them
 The "broken NetID bans" are the ones that are made through the Chivalry menu instead of using the console commands. They are "broken" because:
 * One cannot specify a duration: they are only permanent
 * They loose the ban message
-* They can only be removed by editing the config file (see offline bans).
+* They can only be removed by editing the config file (see [offline bans](#offline-bans)).
 
 So it's not good to use them, but sometimes they are the only option. E.g. if the player name contains only strange symbols and characters, which the admin cannot type in the console.
 
