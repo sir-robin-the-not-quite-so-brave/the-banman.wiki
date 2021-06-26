@@ -106,6 +106,14 @@ So it's not good to use them, but sometimes they are the only option. E.g. if th
 
 The bot detects such bans and converts them to 7-day offline ones. These still need to be applied like the rest of the offline bans.
 
+One can replace the default with the `add-ban` command. E.g.:
+
+```
+!bm add-ban -f 66561198084041050 P0D Speed hacks. Perma!
+```
+
+The `-f` option will force the ban to be replaced. Without it the command will fail, because there is an existing offline ban.
+
 ## Watch-list channels
 
 The bot also monitors the channels **#watch-list-💬** and **#report-evidence-🔎** for mentions of profile URLs. 
