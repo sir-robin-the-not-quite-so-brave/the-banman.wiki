@@ -5,7 +5,7 @@ It periodically reads the current bans from the configured Chivalry server and u
 
 ## Commands
 
-The bot is configured to respond either to messages on the `#bancave` channel, beginning with `!bm`, or to direct messages by admins. When doing the latter one doesn't have to use the `!bm` prefix.
+The bot is configured to respond either to messages on the **#bancave** channel, beginning with `!bm`, or to direct messages by admins. When doing the latter one doesn't have to use the `!bm` prefix.
 
 There is a `help` command which currently shows this:
 
