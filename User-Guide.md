@@ -14,6 +14,7 @@ Chivalry Ban Manager
 
 Usage: !bm [COMMAND]
 Commands:
+  guide       User guide
   ping        Ping the bot
   profile     Show the canonical Steam profile URL
   log         Show ban log
