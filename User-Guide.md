@@ -104,7 +104,7 @@ The "broken NetID bans" are the ones that are made through the Chivalry menu ins
 
 So it's not good to use them, but sometimes they are the only option. E.g. if the player name contains only strange symbols and characters, which the admin cannot type in the console.
 
-The bot detects such band and converts them to 7-day offline ones. These still need to be applied like the rest of the offline bans.
+The bot detects such bans and converts them to 7-day offline ones. These still need to be applied like the rest of the offline bans.
 
 ## Watch-list channels
 
