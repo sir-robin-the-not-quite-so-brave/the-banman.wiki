@@ -66,25 +66,35 @@ Note, that I started gathering ban info on 2018-03-28, so older bans might not b
 
 Normally, to ban a player in chivalry, both the admin and the player must be in the game. However there are many situations where this hard to happen or just impractical. For example we can receive report with proof about player misbehaving. Or they may have left the game when they saw the admin logging in. What's worse, they may change their name so it's harder to recognize them.
 
-In these cases we can add the so-called offline bans. For example, let's say that we want to ban player with ID 66561198084041050 (I'm using a fake ID here) for misbehaving. We can do that with
+In these cases we can add the so-called offline bans. These are bans that are added by directly editing a configuration file while the server is offline. All you need is:
+* the player ID
+* how long the ban should be
+* ban reason
+* (and access to the server console so you can stop the server, edit the file and start the server)
+
+Since the offline bans need to be applied while the server is stopped, it's better to that when it is empty. And so, we had the following workflow: I would get requests for offline bans, which I'd have to keep up somewhere so I can apply them when the server is empty, usually in the mornings.
+
+### How the bot can help?
+
+The bot manages the list of requested bans. Any admin can request an offline ban by using the command `add-ban`. For example, let's say that we want to ban player with ID 66561198084041050 (I'm using a fake ID here) for misbehaving. We can do that with
 
 ```
 !bm add-ban 66561198084041050 P7D misbehaving! make next ban permanent`
 ```
 
-This will add a future ban for 7 days for the specified player. The ban reason will be "misbehaving! make next ban permanent - admin", where *admin* is the discord name of the admin who adds this ban.
+This will add a *request* for ban for 7 days for the specified player. The ban reason will be "misbehaving! make next ban permanent - admin", where *admin* is the discord name of the admin who issued the command.
 
-We can see the current list of offline bans with:
+We can see the current list of requested offline bans with:
 
 ```
 !bm list-bans
 ```
 
-And if we decide to remove the offline ban we can do so with `!bm remove-ban 66561198084041050`.
+And if we decide to remove a requested ban we can do so with `!bm remove-ban 66561198084041050`.
 
 ### But wait! Are they really banned?
 
-Well, no, not really. To apply the offline bans, one has to stop the chivalry server, edit the appropriate configuration file, save it, and start the server. The bot won't do any of these things.
+Well, no, not really. These commands just handle a list of requested bans. To apply them one has to stop the chivalry server, edit the appropriate configuration file, save it, and start the server. The bot won't do any of these things.
 
 But it can still help! If you use the command
 
@@ -92,9 +102,9 @@ But it can still help! If you use the command
 !bm list-bans -f ini
 ```
 
-the bot will show the information about the offline bans in a way that can be copied and pasted to the configuration file. And if the offline ban replaces an existing ban it will show how to find the latter.
+the bot will show the information about the offline bans in a way that can be copied and pasted to the configuration file. And if the offline ban replaces an existing ban it will show how to find and remove the old one.
 
-The bot will also detect applied offline bans and will automatically remove them from the list.
+The bot will also detect when a requested offline ban was applied and will automatically remove it from the list.
 
 ## Handling broken NetID bans
 
