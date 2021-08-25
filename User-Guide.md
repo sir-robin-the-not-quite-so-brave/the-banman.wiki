@@ -106,6 +106,8 @@ the bot will show the information about the offline bans in a way that can be co
 
 The bot will also detect when a requested offline ban was applied and will automatically remove it from the list.
 
+Here is a small guide how to [apply the offline bans](https://github.com/sir-robin-the-not-quite-so-brave/the-banman/wiki/Offline-Bans).
+
 ## Handling broken NetID bans
 
 The "broken NetID bans" are the ones that are made through the Chivalry menu instead of using the console commands. They are "broken" because:
